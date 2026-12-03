@@ -27,11 +27,17 @@ VITE_PUBLIC_IP_API=https://api.ipify.org?format=json
 requisições `/api` à API. As chaves devem ser fornecidas pelo responsável pelo
 backend e não devem ser versionadas.
 
-Em produção, defina `VITE_API_URL` com a URL base da API antes de executar
-`npm run build` (por exemplo, `https://api.seudominio.com`). Sem essa variável,
-a aplicação espera que o servidor web encaminhe `/api` para o backend. A API
-precisa permitir requisições do domínio do frontend quando estiver em outro
-domínio (CORS).
+Em produção, as chamadas à API usam `/api` no próprio domínio. O arquivo
+`public/web.config` encaminha essas chamadas para `http://127.0.0.1:9000`,
+evitando que o navegador HTTPS tente acessar a API por HTTP. O backend precisa
+estar acessível nessa porta na mesma máquina do IIS. No IIS, instale URL Rewrite
+e Application Request Routing (ARR) e habilite o proxy do ARR; publique também
+o `web.config` que é copiado para `dist/` no build. Se a API estiver em outro
+servidor, altere o destino da regra para o endereço interno correto.
+
+Para produção com reverse proxy no IIS, configure `VITE_API_URL=/api` antes do
+build ou deixe a aplicação usar esse caminho automaticamente. Não configure no
+bundle um endereço `http://` quando o site é servido por HTTPS.
 
 ## Executando localmente
 
