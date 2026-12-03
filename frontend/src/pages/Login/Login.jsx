@@ -8,6 +8,45 @@ import { login as authenticate } from "../../services/authService";
 import { getDeviceInfo } from '../../services/deviceService';
 import { saveSession } from '../../services/sessionService';
 
+function LanguageFlag({ languageCode }) {
+    if (languageCode === 'br' || languageCode === 'pt') {
+        return (
+            <svg viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="16" fill="#009b3a" />
+                <path d="M12 2 22 8 12 14 2 8Z" fill="#ffdf00" />
+                <circle cx="12" cy="8" r="3.3" fill="#002776" />
+            </svg>
+        );
+    }
+
+    if (languageCode === 'es') {
+        return (
+            <svg viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="16" fill="#c60b1e" />
+                <rect y="4" width="24" height="8" fill="#ffc400" />
+            </svg>
+        );
+    }
+
+    if (languageCode === 'en') {
+        return (
+            <svg viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="16" fill="#b22234" />
+                <path
+                    d="M0 1.23h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0z"
+                    fill="#fff"
+                />
+                <rect width="10.5" height="8.6" fill="#3c3b6e" />
+                <path d="m1 1 7.5 6.2M8.5 1 1 7.2" stroke="#fff" strokeWidth="1.5" />
+                <path d="m1 1 7.5 6.2M8.5 1 1 7.2" stroke="#b22234" strokeWidth=".55" />
+                <path d="M4.75 1v6.2M1 4.1h7.5" stroke="#fff" strokeWidth="2" />
+                <path d="M4.75 1v6.2M1 4.1h7.5" stroke="#b22234" strokeWidth=".8" />
+            </svg>
+        );
+    }
+
+    return <i className="bi bi-globe2" />;
+}
 
 function Login() {
     const navigate = useNavigate();
@@ -104,6 +143,9 @@ function Login() {
         localStorage.setItem("language", language);
     }
 
+    const selectedLanguage = i18n.resolvedLanguage || i18n.language;
+    const languageCode = selectedLanguage.split("-")[0].toLowerCase();
+
     if (loadingBranding) {
         return (
             <div className="login-container login-loading">
@@ -144,24 +186,30 @@ function Login() {
                 </div>
 
                 <form className="login-form" onSubmit={handleLogin}>
-                    <select
-                        value={i18n.resolvedLanguage || i18n.language}
-                        onChange={handleLanguageChange}
-                        className="form-control form-select"
-                    >
-                        {languages.map((language) => (
-                            <option
-                                key={language.language}
-                                value={language.language}
-                            >
-                                {language.description}
-                            </option>
-                        ))}
-                    </select>
+                    <div className="language-field">
+                        <span className="field-icon language-icon" aria-hidden="true">
+                            <LanguageFlag languageCode={languageCode} />
+                        </span>
+                        <select
+                            value={selectedLanguage}
+                            onChange={handleLanguageChange}
+                            className="form-control form-select language-select"
+                            aria-label={t("language")}
+                        >
+                            {languages.map((language) => (
+                                <option
+                                    key={language.language}
+                                    value={language.language}
+                                >
+                                    {language.description}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
 
                     <div className="form-field">
-                        <span className="field-icon">
-                            <i className="bi bi-person" />
+                        <span className="field-icon" aria-hidden="true">
+                            <i className="bi bi-person-fill" />
                         </span>
                         <input 
                             type="text" 
@@ -175,8 +223,8 @@ function Login() {
                     </div>
 
                     <div className="form-field">
-                        <span className="field-icon">
-                            <i className="bi bi-lock" />
+                        <span className="field-icon" aria-hidden="true">
+                            <i className="bi bi-lock-fill" />
                         </span>
                         <input 
                             type="password" 

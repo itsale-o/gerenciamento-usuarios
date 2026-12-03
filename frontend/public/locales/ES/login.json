@@ -1,5 +1,6 @@
 {
     "user": "Usuario",
+    "language": "Idioma",
     "input_user_title": "Complete este campo",
     "password": "Contraseña",
     "forgot_password": "¿Olvidaste tu contraseña?",
