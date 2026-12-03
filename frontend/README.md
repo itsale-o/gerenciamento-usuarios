@@ -27,6 +27,12 @@ VITE_PUBLIC_IP_API=https://api.ipify.org?format=json
 requisições `/api` à API. As chaves devem ser fornecidas pelo responsável pelo
 backend e não devem ser versionadas.
 
+Em produção, defina `VITE_API_URL` com a URL base da API antes de executar
+`npm run build` (por exemplo, `https://api.seudominio.com`). Sem essa variável,
+a aplicação espera que o servidor web encaminhe `/api` para o backend. A API
+precisa permitir requisições do domínio do frontend quando estiver em outro
+domínio (CORS).
+
 ## Executando localmente
 
 1. Acesse a pasta do frontend:

@@ -1,11 +1,11 @@
 const KEY1 = import.meta.env.VITE_KEY1
 const JWT_SECRET = `${KEY1}`;
-const API_URL = '/api/lang';
+import { API_URL } from './apiUrl';
 import { generateToken, decodeJWT } from '../utils/jwt';
 
 export async function getAvailableLanguages(language = 'BR') {
     const token = await generateToken(JWT_SECRET);
-    const response = await fetch(API_URL, {
+    const response = await fetch(`${API_URL}/lang`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',

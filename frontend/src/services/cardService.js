@@ -1,8 +1,7 @@
 import { getKeyDay, getTkEncry } from "./authService";
 import { generateToken, decodeJWT } from "../utils/jwt";
 import { getSession } from "./sessionService";
-
-const API_URL = "/api";
+import { API_URL } from "./apiUrl";
 
 export async function getCards() {
     try {

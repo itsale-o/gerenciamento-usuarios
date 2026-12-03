@@ -1,4 +1,4 @@
-const API_URL = "/api";
+import { API_URL } from "./apiUrl";
 const KEY_1 = import.meta.env.VITE_KEY1;
 const KEY_2 = import.meta.env.VITE_KEY2;
 let cachedKeyDay = null;
