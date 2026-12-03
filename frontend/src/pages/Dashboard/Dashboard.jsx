@@ -1,14 +1,64 @@
 import './Dashboard.css';
 import Card from '../../components/Card/Card';
 import { useTranslation } from 'react-i18next';
+import { useState, useEffect } from 'react';
+import { getCards } from '../../services/cardService';
 
 function Dashboard() {
     const { t } = useTranslation("dashboard");
+    const [cards, setCards] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        async function loadCards() {
+            try {
+                const data = await getCards();
+                setCards(data);
+            } catch (error) {
+                console.error("Erro ao carregar módulos:", error);
+                setError("Não foi possível carregar os módulos.");
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        loadCards();
+    }, []);
+
+    if (loading) {
+        return <p>Carregando módulos...</p>;
+    }
+
+    if (error) {
+        return <p>{error}</p>;
+    }
 
     return (
         <>
             <div className="cards">
-                <Card
+                {cards.map((card) => {
+                    <Card
+                        key={card.id}
+                        title={card.description}
+                        icon={
+                            <i className={`bx ${card.icon || 'bx-grid-alt'}`}></i>
+                        }
+                        button1={{
+                            label: t("list"),
+                            url: card.url || "/"
+                        }}
+                    />
+                })}
+
+
+
+
+
+
+
+
+                {/* <Card
                     title={t("general")}
                     icon={<i className='bx bx-line-chart'></i>}
                     button1={{
@@ -19,7 +69,7 @@ function Dashboard() {
 
                 <Card
                     title={t("systems")}
-                    icon={<i class='bx bx-notepad'></i>}
+                    icon={<i className='bx bx-notepad'></i>}
                     button1={{
                         label: t("list"),
                         url:"/"
@@ -28,7 +78,7 @@ function Dashboard() {
 
                 <Card
                     title={t("reseller")}
-                    icon={<i class='bx bx-dollar'></i>}
+                    icon={<i className='bx bx-dollar'></i>}
                     button1={{
                         label: t("manage"),
                         url:"/"
@@ -41,7 +91,7 @@ function Dashboard() {
 
                 <Card
                     title={t("partner")}
-                    icon={<i class='bx bx-user'></i>}
+                    icon={<i className='bx bx-user'></i>}
                     button1={{
                         label: t("manage"),
                         url:"/"
@@ -54,7 +104,7 @@ function Dashboard() {
 
                 <Card
                     title={t("integrator")}
-                    icon={<i class='bx bx-link' ></i>}
+                    icon={<i className='bx bx-link' ></i>}
                     button1={{
                         label: t("manage"),
                         url:"/"
@@ -67,7 +117,7 @@ function Dashboard() {
 
                 <Card
                     title={t("accountant")}
-                    icon={<i class='bx bx-coin' ></i>}
+                    icon={<i className='bx bx-coin' ></i>}
                     button1={{
                         label: t("manage"),
                         url:"/"
@@ -80,7 +130,7 @@ function Dashboard() {
 
                 <Card
                     title={t("consultant")}
-                    icon={<i class='bx bx-message-rounded'></i>}
+                    icon={<i className='bx bx-message-rounded'></i>}
                     button1={{
                         label: t("manage"),
                         url:"/"
@@ -93,7 +143,7 @@ function Dashboard() {
 
                 <Card
                     title={t("support")}
-                    icon={<i class='bx bx-headphone' ></i>}
+                    icon={<i className='bx bx-headphone' ></i>}
                     button1={{
                         label: t("manage"),
                         url:"/"
@@ -102,76 +152,8 @@ function Dashboard() {
                         label: t("list"),
                         url:"/"
                     }}
-                />
+                /> */}
             </div>
-
-            
-
-            {/* <section className="stats-grid">
-                <div className="stat-card">
-                    <span className="stat-label">Usuários</span>
-                    <strong>128</strong>
-                </div>
-
-
-                <div className="stat-card">
-                    <span className="stat-label">Registros</span>
-                    <strong>542</strong>
-                </div>
-
-
-                <div className="stat-card">
-                    <span className="stat-label">Pendências</span>
-                    <strong>12</strong>
-                </div>
-
-
-                <div className="stat-card">
-                    <span className="stat-label">Atividades</span>
-                    <strong>86</strong>
-                </div>
-            </section>
-
-
-            <section className="dashboard-grid">
-                <div className="dashboard-card">
-                    <div className="card-header">
-                        <h2>Resumo</h2>
-                    </div>
-
-
-                    <div className="chart-placeholder">
-                        <span>Área para gráfico</span>
-                    </div>
-                </div>
-
-
-                <div className="dashboard-card">
-                    <div className="card-header">
-                        <h2>Atividades recentes</h2>
-                    </div>
-
-
-                    <div className="activity-list">
-                        <div className="activity-item">
-                            <strong>Novo usuário cadastrado</strong>
-                            <span>Há 10 minutos</span>
-                        </div>
-
-
-                        <div className="activity-item">
-                            <strong>Relatório gerado</strong>
-                            <span>Há 30 minutos</span>
-                        </div>
-
-
-                        <div className="activity-item">
-                            <strong>Registro atualizado</strong>
-                            <span>Há 1 hora</span>
-                        </div>
-                    </div>
-                </div>
-            </section> */}
         </>
     );
 }

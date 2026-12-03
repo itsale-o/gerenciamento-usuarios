@@ -6,10 +6,9 @@ import { useTranslation } from 'react-i18next';
 import { getAvailableLanguages } from '../../services/languageService';
 import { login as authenticate } from "../../services/authService";
 import { getDeviceInfo } from '../../services/deviceService';
-import { getTkEncry } from '../../services/authService';
-import { getKeyDay } from '../../services/authService';
+import { saveSession } from '../../services/sessionService';
 
-import { initializeEncryption } from '../../services/authService';
+
 function Login() {
     const navigate = useNavigate();
     const [branding, setBranding] = useState(null);
@@ -62,64 +61,41 @@ function Login() {
         };
     }, []);
 
-    async function handleTestEncryption() {
-        try {
-            const { KeyDay, TkEncry } = await initializeEncryption();
-
-            console.log("KeyDay recuperada:", KeyDay);
-            console.log("TkEncry recuperada:", TkEncry);
-
-        } catch (error) {
-            console.error("Falha no teste de criptografia:", error);
-        }
-    }
-
     async function handleLogin(event) {
         event.preventDefault();
-
         setLoading(true);
         setError("");
 
         try {
-            console.log("Iniciando teste da Key Day...");
+            const deviceInfo = await getDeviceInfo();
 
-            const keyDay = await getKeyDay();
+            if (!deviceInfo.publicIP) {
+                throw new Error("Não foi possível identificar o IP público do dispositivo.");
+            }
 
-            console.log("Key Day recebida:", keyDay);
+            const result = await authenticate({ 
+                email, 
+                password, 
+                ipPublic: deviceInfo.publicIP, 
+                ipPrivate: deviceInfo.privateIP || deviceInfo.publicIP,
+                ipDevice: deviceInfo.deviceID || "0000000000"
+            });
+
+            saveSession({
+                ...result,
+                ipPublic: deviceInfo.publicIP,
+                ipPrivate: deviceInfo.privateIP,
+                ipDevice: deviceInfo.deviceID,
+                language: localStorage.getItem("language") || "BR"
+            });
+
+            navigate("/dashboard");
         } catch (error) {
-            console.error("Erro no login:", error);
-            setError(error.message || "Erro ao realizar login.");
-
+            console.error("Erro ao realizar login:", error);
+            setError(error.message || "Não foi possível realizar o login.");
+        } finally {
+            setLoading(false);
         }
-            // Recupera informações do dispositivo
-        //     const deviceInfo = await getDeviceInfo();
-
-        //     if (!deviceInfo.publicIP) {
-        //         throw new Error("Não foi possível identificar o IP público.");
-        //     }
-
-        //     // Realiza autenticação
-        //     const token = await authenticate({
-        //         email,
-        //         password,
-        //         ipPublic: deviceInfo.publicIP,
-        //         ipPrivate: deviceInfo.privateIP,
-        //         ipDevice: deviceInfo.deviceID
-        //     });
-
-        //     // Armazena o token
-        //     localStorage.setItem("access-token", token);
-
-        //     // Redireciona
-        //     navigate("/dashboard");
-
-        // } catch (error) {
-        //     console.error("Erro no login:", error);
-        //     setError(error.message || "Erro ao realizar login.");
-
-        // } finally {
-        //     setLoading(false);
-        // }
     }
 
     function handleLanguageChange(event) {
@@ -167,7 +143,7 @@ function Login() {
                     <span className="logo-text">{branding.companyName}</span>
                 </div>
 
-                <form className="login-form">
+                <form className="login-form" onSubmit={handleLogin}>
                     <select
                         value={i18n.resolvedLanguage || i18n.language}
                         onChange={handleLanguageChange}
@@ -229,20 +205,13 @@ function Login() {
                     )}
                     <div className="group-btn">
                         <button
-                            type="button"
-                            onClick={handleTestEncryption}
+                            type="submit"
                             className="btn btn-login"
+                            disabled={loading}
                         >
-                            TESTE 2
-                        </button>
-                        <button
-                            type="button"
-                            onClick={getKeyDay}
-                            className="btn btn-login"
-                            // disabled={loading}
-                        >
-                            TESTE{/* {loading ? "Entrando..." : t("sign_in")} */}
-                        </button>
+                            {loading ? "Entrando..." : t("sign_in")}
+                        </button>     
+
                         <a href="#" className="link-senha">{t("forgot_password")}</a>
                     </div>
                 </form>

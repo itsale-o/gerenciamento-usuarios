@@ -1,6 +1,9 @@
 const API_URL = "/api";
 const KEY_1 = import.meta.env.VITE_KEY1;
 const KEY_2 = import.meta.env.VITE_KEY2;
+let cachedKeyDay = null;
+let keyDayExpiresAt = 0;
+
 import { generateToken, decodeJWT } from "../utils/jwt";
 
 // Leitura das respostas
@@ -16,6 +19,14 @@ async function readResponse (response) {
 
 // Etapa 1 -> KeyDay
 export async function getKeyDay() {
+    // Verifica o cache
+    if (
+        cachedKeyDay &&
+        Date.now() < keyDayExpiresAt - 30000
+    ) {
+        return cachedKeyDay;
+    }
+
     try {
         const token = await generateToken(KEY_1);
         const response = await fetch(`${API_URL}/tkday`, {
@@ -28,7 +39,6 @@ export async function getKeyDay() {
                 key: KEY_2
             })
         });
-
         const responseBody = await response.text();
 
         if (!response.ok) {
@@ -36,31 +46,28 @@ export async function getKeyDay() {
                 `Erro ao recuperar Key Day: HTTP ${response.status} - ${responseBody}`
             );
         }
+
         const data = decodeJWT(responseBody);
 
         if (!data["1"]) {
             throw new Error("Key Day não encontrada na resposta.");
         }
 
-        return data["1"];
+        cachedKeyDay = data["1"];
+        keyDayExpiresAt = data.exp * 1000;
+
+        return cachedKeyDay;
 
     } catch (error) {
-        console.error("Erro em getKeyDay:", error);
+        console.error("[TKDAY] Erro:", error);
         throw error;
     }
 }
 
-// Etapa 2 -> Gerar tkencry
-export async function getTkEncry(KeyDay) {
-    const token = await generateToken(KEY_1);
-
-    const body = {
-        str: KeyDay
-    };
-
-    console.log("KeyDay recebida:", KeyDay);
-    console.log("Tipo:", typeof KeyDay);
-    console.log("Body enviado:", JSON.stringify(body));
+// Etapa 2 -> Criptografar dados com tkencry
+export async function getTkEncry(value) {
+    const KeyDay = await getKeyDay();
+    const token = await generateToken(KeyDay);
 
     const response = await fetch(`${API_URL}/tkencry`, {
         method: "POST",
@@ -68,13 +75,12 @@ export async function getTkEncry(KeyDay) {
             "Content-Type": "application/json",
             "Authorization": `Bearer ${token}`
         },
-        body: JSON.stringify(body)
+        body: JSON.stringify({
+            str: value
+        })
     });
 
     const responseBody = await response.text();
-
-    console.log("Resposta HTTP:", response.status);
-    console.log("Resposta da API:", responseBody);
 
     if (!response.ok) {
         throw new Error(
@@ -83,10 +89,6 @@ export async function getTkEncry(KeyDay) {
     }
 
     const data = decodeJWT(responseBody);
-
-    if (!data["1"]) {
-        throw new Error("Variante de criptografia não encontrada.");
-    }
 
     return data["1"];
 }
@@ -106,7 +108,6 @@ export async function initializeEncryption() {
     }
 }
 
-
 export async function login({
     email,
     password,
@@ -114,40 +115,62 @@ export async function login({
     ipPrivate,
     ipDevice = "0000000000"
 }) {
-    const keyDay = await getKeyDay();
-    const tkencry = await getTkEncry(keyDay);
+    try {
+        // 1. Recuperar Key Day
+        const KeyDay = await getKeyDay();
 
-    const response = await fetch(`${API_URL}/login`, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${keyDay}`
-        },
-        body: JSON.stringify({
-            1: tkencry,
-            2: encrypt(email),
-            3: encrypt(password),
-            4: encrypt(ipPublic),
-            5: encrypt(ipPrivate),
-            6: encrypt(ipDevice)
-        })
-    });
+        // 2. Criptografar os dados individualmente
+        const encryptedEmail = await getTkEncry(email);
+        const encryptedPassword = await getTkEncry(password);
+        const encryptedPublicIP = await getTkEncry(ipPublic);
+        const encryptedPrivateIP = await getTkEncry(ipPrivate);
+        const encryptedDevice = await getTkEncry(ipDevice);
 
-    const data = await readResponse(response);
+        // 3. Gerar JWT assinado com a Key Day
+        const token = await generateToken(KeyDay);
 
-    if (!response.ok) {
-        throw new Error(
-            typeof data === "string"
-                ? data
-                : data.message || "Erro ao realizar login."
-        );
+        // 4. Montar corpo da requisição
+        const body = {
+            1: KEY_1,
+            2: encryptedEmail,
+            3: encryptedPassword,
+            4: encryptedPublicIP,
+            5: encryptedPrivateIP,
+            6: encryptedDevice
+        };
+
+        // 5. Enviar requisição de login
+        const response = await fetch(`${API_URL}/login`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify(body)
+        });
+
+        const responseBody = await response.text();
+
+        if (!response.ok) {
+            throw new Error(
+                `Erro ao realizar login: HTTP ${response.status} - ${responseBody}`
+            );
+        }
+
+        // 6. Decodificar resposta JWT
+        const data = decodeJWT(responseBody);
+
+        return {
+            keyUser: data["1"],
+            personCode: data["2"],
+            name: data["3"],
+            device: data["4"],
+            birthday: data["5"],
+            exp: data.exp
+        };
+
+    } catch (error) {
+        console.error("Erro em login:", error);
+        throw error;
     }
-
-    return {
-        keyUser: data["1"],
-        personCode: data["2"],
-        name: data["3"],
-        device: data["4"],
-        birthday: data["5"]
-    };
 }

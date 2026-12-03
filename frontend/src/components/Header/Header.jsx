@@ -1,12 +1,26 @@
 import './Header.css';
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { getSession, clearSession } from '../../services/sessionService';
+import { useNavigate } from 'react-router-dom';
 
 function Header() {
     const [open, setOpen] = useState(false);
-    const [search, setSearch] = useState('');
+    const [search, setSearch] = useState("");
+    const [user, setUser] = useState(null);
+    const [ipPublic, setIpPublic] = useState(null);
     const dropdownRef = useRef(null);
     const { t } = useTranslation("navbar");
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        const session = getSession();
+
+        if (session) {
+            setUser(session.name);
+            setIpPublic(session.ipPublic)
+        }
+    }, []);
 
     useEffect(() => {
         function handleClickOutside(event) {
@@ -20,6 +34,13 @@ function Header() {
             document.removeEventListener("mousedown", handleClickOutside);
         };
     }, []);
+
+    function handleLogout() {
+        clearSession();
+        navigate("/", { replace: true });
+    }
+
+    const initials = user ? user.trim().split(/\s+/).slice(0, 2).map(name => name[0]).join("").toUpperCase() : "";
 
     return (
         <nav className="header">
@@ -44,15 +65,25 @@ function Header() {
                         onClick={() => setOpen(!open)}
                     >
                         <div className="avatar">
-                            AO
+                            {initials}
                         </div>
-                        <span className="header-user-name">Alessandra</span>
+                        <span className="header-user-name">{user || "Usuário"}</span>
                     </button>
                     {open && (
                         <ul className="dropdown-menu dropdown-menu-end show">
-                            <li><span className="dropdown-item">IP: {window.location.host}</span>
-                                <span className="status-dot" aria-hidden="true"></span></li>
-                            <li><a className="dropdown-item" href="#">{t("logout")}</a></li>
+                            <li>
+                                <span className="dropdown-item">IP: {ipPublic || "Não disponível"}</span>
+                                <span className="status-dot" aria-hidden="true"></span>
+                            </li>
+                            <li>
+                                <button 
+                                    type="button"
+                                    className="dropdown-item"
+                                    onClick={handleLogout}
+                                >
+                                    {t("logout")}
+                                </button>
+                            </li>
                         </ul>
                     )}
                     
