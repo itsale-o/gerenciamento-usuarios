@@ -1,5 +1,6 @@
 {
     "user": "User",
+    "language": "Language",
     "input_user_title": "Fill in this field",
     "password": "Password",
     "forgot_password": "Forgot Password?",
