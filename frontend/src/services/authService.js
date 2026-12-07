@@ -118,6 +118,7 @@ export async function login({
     try {
         // 1. Recuperar Key Day
         const KeyDay = await getKeyDay();
+        console.log("[LOGIN] KeyDay utilizado:", KeyDay);
 
         // 2. Criptografar os dados individualmente
         const encryptedEmail = await getTkEncry(email);
@@ -138,6 +139,15 @@ export async function login({
             5: encryptedPrivateIP,
             6: encryptedDevice
         };
+
+        console.log("[LOGIN] Dados enviados:", {
+            key1: body["1"],
+            encryptedEmail: body["2"],
+            encryptedPassword: body["3"],
+            encryptedPublicIP: body["4"],
+            encryptedPrivateIP: body["5"],
+            encryptedDevice: body["6"]
+        });
 
         // 5. Enviar requisição de login
         const response = await fetch(`${API_URL}/login`, {
@@ -166,7 +176,8 @@ export async function login({
             name: data["3"],
             device: data["4"],
             birthday: data["5"],
-            exp: data.exp
+            exp: data.exp,
+            encryptedPublicIP,
         };
 
     } catch (error) {

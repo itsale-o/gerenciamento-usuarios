@@ -14,7 +14,7 @@ function Dashboard() {
         async function loadCards() {
             try {
                 const data = await getCards();
-                setCards(data);
+                setCards(data.cards);
             } catch (error) {
                 console.error("Erro ao carregar módulos:", error);
                 setError("Não foi possível carregar os módulos.");
@@ -37,7 +37,7 @@ function Dashboard() {
     return (
         <>
             <div className="cards">
-                {cards.map((card) => {
+                {cards.map((card) => (
                     <Card
                         key={card.id}
                         title={card.description}
@@ -49,7 +49,8 @@ function Dashboard() {
                             url: card.url || "/"
                         }}
                     />
-                })}
+                ))}
+        
 
 
 

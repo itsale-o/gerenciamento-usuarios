@@ -78,7 +78,7 @@ function Login() {
                 password, 
                 ipPublic: deviceInfo.publicIP, 
                 ipPrivate: deviceInfo.privateIP || deviceInfo.publicIP,
-                ipDevice: deviceInfo.deviceID || "0000000000"
+                ipDevice: deviceInfo.deviceID || "0000000000",
             });
 
             saveSession({
