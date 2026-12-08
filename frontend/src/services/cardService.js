@@ -88,6 +88,8 @@ async function getCardsRequest() {
 
     const responseText = await response.text();
 
+    console.log("[CARDS] Resposta completa da API:", responseText);
+
     if (!response.ok) {
         console.error("[CARDS] Erro retornado pela API:", responseText);
 
