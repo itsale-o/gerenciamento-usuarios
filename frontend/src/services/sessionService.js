@@ -1,8 +1,14 @@
+
 const SESSION_KEY = "websoft_session";
+
+function notifySessionChange() {
+    window.dispatchEvent(new Event("websoft-session-change"));
+}
 
 // Salva os dados da sessão
 export function saveSession(data) {
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(data));
+    notifySessionChange();
 }
 
 // Recupera os dados da sessão
@@ -31,4 +37,5 @@ export function isAuthenticated() {
 // Encerra a sessão
 export function clearSession() {
     sessionStorage.removeItem(SESSION_KEY);
+    notifySessionChange();
 }

@@ -1,6 +1,7 @@
 import { NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import "./PageHeader.css";
+import { useAuth } from "../../contexts/AuthContext";
 
 const pages = [
     { match: "/dashboard", section: "Painel", key: "dashboard", path: "/dashboard" },
@@ -21,6 +22,7 @@ function PageHeader() {
     const { pathname } = useLocation();
 
     const page = pages.find((item) => pathname === item.match) || pages[0];
+    const { profile } = useAuth();
 
     const roots = {
         Painel: "/dashboard",
@@ -47,7 +49,10 @@ function PageHeader() {
                 </nav>
             )}
 
-            <h1>{t(`${page.key}.title`)}</h1>
+            <h1>
+                {t(`${page.key}.title`)}
+                {profile?.nickname && `, ${profile.nickname}`}
+            </h1>
 
             <p>{t(`${page.key}.description`)}</p>
         </header>

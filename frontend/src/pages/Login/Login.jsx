@@ -4,9 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { getTenantBranding } from '../../services/brandingService';
 import { useTranslation } from 'react-i18next';
 import { getAvailableLanguages } from '../../services/languageService';
-import { login as authenticate } from "../../services/authService";
-import { getDeviceInfo } from '../../services/deviceService';
-import { saveSession } from '../../services/sessionService';
+import { useAuth } from '../../contexts/AuthContext';
 
 function LanguageFlag({ languageCode }) {
     if (languageCode === 'br' || languageCode === 'pt') {
@@ -57,7 +55,7 @@ function Login() {
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [loading, setLoading] = useState(false);
+    const {login, isLoading} = useAuth();
     const [error, setError] = useState("");
 
     // 1. Carrega o brading
@@ -102,38 +100,19 @@ function Login() {
 
     async function handleLogin(event) {
         event.preventDefault();
-        setLoading(true);
         setError("");
 
         try {
-            const deviceInfo = await getDeviceInfo();
-
-            if (!deviceInfo.publicIP) {
-                throw new Error("Não foi possível identificar o IP público do dispositivo.");
-            }
-
-            const result = await authenticate({ 
-                email, 
-                password, 
-                ipPublic: deviceInfo.publicIP, 
-                ipPrivate: deviceInfo.privateIP || deviceInfo.publicIP,
-                ipDevice: deviceInfo.deviceID || "0000000000",
-            });
-
-            saveSession({
-                ...result,
-                ipPublic: deviceInfo.publicIP,
-                ipPrivate: deviceInfo.privateIP,
-                ipDevice: deviceInfo.deviceID,
-                language: localStorage.getItem("language") || "BR"
+            await login({
+                email,
+                password
             });
 
             navigate("/dashboard");
+
         } catch (error) {
             console.error("Erro ao realizar login:", error);
             setError(error.message || "Não foi possível realizar o login.");
-        } finally {
-            setLoading(false);
         }
     }
 
@@ -255,9 +234,9 @@ function Login() {
                         <button
                             type="submit"
                             className="btn btn-login"
-                            disabled={loading}
+                            disabled={isLoading}
                         >
-                            {loading ? "Entrando..." : t("sign_in")}
+                            {isLoading ? "Entrando..." : t("sign_in")}
                         </button>     
 
                         <a href="#" className="link-senha">{t("forgot_password")}</a>

@@ -3,12 +3,25 @@ import Card from '../../components/Card/Card';
 import { useTranslation } from 'react-i18next';
 import { useState, useEffect } from 'react';
 import { getCards } from '../../services/cardService';
+import { getLabel } from '../../services/labelService';
 
 function Dashboard() {
     const { t } = useTranslation("dashboard");
     const [cards, setCards] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+
+    useEffect(() => {
+        async function loadLabel() {
+            try {
+                const data = await getLabel();
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        loadLabel();
+    }, []);
 
     useEffect(() => {
         async function loadCards() {
