@@ -3,18 +3,20 @@ import "./Pagination.css";
 function Pagination({
     currentPage,
     totalPages,
-    onPageChange
+    onPageChange,
+    showSinglePage = false,
 }) {
-    if (totalPages <= 1) {
+    if (totalPages <= 1 && !showSinglePage) {
         return null;
     }
 
     return (
-        <div className="pagination">
+        <nav className="pagination" aria-label="Paginação">
             <button
                 type="button"
                 className="pagination-button"
                 disabled={currentPage === 1}
+                aria-label="Página anterior"
                 onClick={() => onPageChange(currentPage - 1)}
             >
                 <i className="bi bi-chevron-left"></i>
@@ -28,6 +30,7 @@ function Pagination({
                         type="button"
                         key={page}
                         className={`pagination-button ${currentPage === page ? 'active' : ''}`}
+                        aria-current={currentPage === page ? 'page' : undefined}
                         onClick={() => onPageChange(page)}
                     >
                         {page}
@@ -39,11 +42,12 @@ function Pagination({
                 type="button"
                 className="pagination-button"
                 disabled={currentPage === totalPages}
+                aria-label="Próxima página"
                 onClick={() => onPageChange(currentPage + 1)}
             >
                 <i className="bi bi-chevron-right"></i>
             </button>
-        </div>
+        </nav>
     );
 }
 

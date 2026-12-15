@@ -4,9 +4,19 @@ import { useTranslation } from 'react-i18next';
 import { useState, useEffect } from 'react';
 import { getCards } from '../../services/cardService';
 import { getLabel } from '../../services/labelService';
+import { getChannelTypeFromDescription } from '../../constants/channelProfiles';
 
 function getCardUrl(card) {
     const description = card.description?.trim().toLocaleLowerCase();
+    const channelType = getChannelTypeFromDescription(card.description || '');
+
+    if (channelType) {
+        return `/${channelType}/lista`;
+    }
+
+    if (description === 'sistemas' || description === 'systems') {
+        return '/erp';
+    }
 
     if (description === 'gestor' || description === 'manager') {
         return '/gestor';

@@ -1,6 +1,7 @@
 import './Sidebar.css';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useState } from 'react';
+import { CHANNEL_PROFILES, CHANNEL_SECTIONS } from '../../constants/channelProfiles';
 
 const SIDEBAR_EXPANDED_KEY = 'sidebar-expanded';
 
@@ -46,8 +47,14 @@ function Sidebar({ branding }) {
         });
     }
 
-    const section = location.pathname.startsWith('/produtos')
-        ? 'store'
+    const channelType = location.pathname.split('/')[1];
+    const isChannel = Boolean(CHANNEL_PROFILES[channelType]);
+    const section = isChannel
+        ? 'channel'
+        : location.pathname.startsWith('/erp')
+        ? 'systems'
+        : location.pathname.startsWith('/produtos')
+            ? 'store'
         : location.pathname.startsWith('/suporte')
             ? 'support'
             : location.pathname.startsWith('/gestor')
@@ -58,6 +65,19 @@ function Sidebar({ branding }) {
         dashboard: [
             { label: 'Vis\u00e3o geral', icon: 'bx-grid-alt', to: '/dashboard', end: true },
         ],
+        systems: [
+            { label: 'Início', icon: 'bx-home-alt', to: '/erp', end: true },
+            { label: 'Faturas', icon: 'bx-receipt', to: '/erp/faturas' },
+            { label: 'Planos', icon: 'bx-layer', to: '/erp/planos' },
+            { label: 'Suporte', icon: 'bx-headphone', to: '/erp/suporte' },
+            { label: 'Conta', icon: 'bx-user-circle', to: '/erp/conta' },
+        ],
+        channel: CHANNEL_SECTIONS.map((item) => ({
+            label: item.label,
+            icon: item.icon,
+            to: `/${channelType}/${item.key}`,
+            end: true,
+        })),
         store: [
             { label: 'Produtos', icon: 'bx-package', to: '/produtos', end: true },
             { label: 'Novo produto', icon: 'bx-plus-circle', to: '/produtos/novo' },
@@ -98,6 +118,10 @@ function Sidebar({ branding }) {
                 <p className="sidebar-section-label">
                     {section === 'dashboard'
                         ? 'Painel'
+                        : section === 'systems'
+                            ? 'Sistemas'
+                        : section === 'channel'
+                            ? CHANNEL_PROFILES[channelType].label
                         : section === 'store'
                             ? 'Loja'
                             : section === 'support'

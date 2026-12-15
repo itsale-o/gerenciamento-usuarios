@@ -15,6 +15,7 @@
 .data-table td {
     padding: 0.85rem 1rem;
     text-align: left;
+    vertical-align: middle;
 }
 
 .data-table th {
@@ -30,4 +31,53 @@
 
 .data-table tbody tr:hover {
     background-color: #f8f9fa;
-} 
+}
+
+.data-table-empty {
+    color: var(--text-secondary-color) !important;
+    text-align: center !important;
+}
+
+.list-data-table.data-table-container {
+    border-color: #9bb3d5;
+    border-radius: .9rem;
+}
+
+.list-data-table .data-table {
+    min-width: 950px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.list-data-table .data-table th,
+.list-data-table .data-table td {
+    padding: .5rem .65rem;
+    border-right: 1px solid #9bb3d5;
+    border-bottom: 1px solid #9bb3d5;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.list-data-table .data-table th {
+    background: #fff;
+    color: #315b91;
+    font-size: .82rem;
+}
+
+.list-data-table .data-table td {
+    color: #777;
+    font-size: .8rem;
+}
+
+.list-data-table .data-table th:last-child,
+.list-data-table .data-table td:last-child {
+    border-right: 0;
+}
+
+.list-data-table .data-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.list-data-table .data-table tbody tr:hover {
+    background: #f7faff;
+}

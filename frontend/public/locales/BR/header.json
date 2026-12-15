@@ -42,5 +42,25 @@
     "monitor": {
         "title": "Monitor",
         "description": "Acompanhe os principais indicadores da operação."
+    },
+    "system_home": {
+        "title": "Sistemas",
+        "description": "Consulte e gerencie as empresas cadastradas."
+    },
+    "system_invoices": {
+        "title": "Faturas",
+        "description": "Consulte as faturas das empresas."
+    },
+    "system_plans": {
+        "title": "Planos",
+        "description": "Consulte e gerencie os planos disponíveis."
+    },
+    "system_support": {
+        "title": "Suporte",
+        "description": "Acompanhe o suporte dos sistemas."
+    },
+    "system_account": {
+        "title": "Conta",
+        "description": "Consulte as informações da conta selecionada."
     }
 }

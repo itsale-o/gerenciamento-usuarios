@@ -42,5 +42,25 @@
     "monitor": {
         "title": "Overview",
         "description": "Monitor the main operational indicators."
+    },
+    "system_home": {
+        "title": "Systems",
+        "description": "View and manage registered companies."
+    },
+    "system_invoices": {
+        "title": "Invoices",
+        "description": "View company invoices."
+    },
+    "system_plans": {
+        "title": "Plans",
+        "description": "View and manage available plans."
+    },
+    "system_support": {
+        "title": "Support",
+        "description": "Follow up on system support."
+    },
+    "system_account": {
+        "title": "Account",
+        "description": "View the selected account information."
     }
 }

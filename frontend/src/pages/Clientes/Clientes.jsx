@@ -8,17 +8,27 @@ import ListToolbar from '../../components/ListToolBar/ListToolBar';
 import DataTable from '../../components/DataTable/DataTable';
 import Pagination from '../../components/Pagination/Pagination';
 import EmptyState from '../../components/EmptyState/EmptyState';
+import { LIST_PAGE_SIZE } from '../../constants/listDefaults';
+import { filterRecords } from '../../utils/filterRecords';
 
 function Clientes() {
     const [currentPage, setCurrentPage] = useState(1);
+    const [searchTerm, setSearchTerm] = useState('');
+    const [searchField, setSearchField] = useState('');
     const navigate = useNavigate();
 
     function handleAdd() {
         navigate('/clientes/novo');
     }
 
-    function handleSearch(event) {
-        console.log(event.target.value);
+    function handleSearch(value) {
+        setSearchTerm(value);
+        setCurrentPage(1);
+    }
+
+    function handleSearchFieldChange(value) {
+        setSearchField(value);
+        setCurrentPage(1);
     }
 
     const clients = [
@@ -51,6 +61,13 @@ function Clientes() {
         { key: 'phone', label: 'Telefone' },
         { key: 'status', label: 'Status' }
     ];
+    const searchFields = columns.map(({ key, label }) => ({ key, label }));
+    const filteredClients = filterRecords(clients, searchTerm, {}, searchField);
+    const totalPages = Math.max(1, Math.ceil(filteredClients.length / LIST_PAGE_SIZE));
+    const pageClients = filteredClients.slice(
+        (currentPage - 1) * LIST_PAGE_SIZE,
+        currentPage * LIST_PAGE_SIZE
+    );
 
     function handlePageChange(page) {
         setCurrentPage(page);
@@ -67,32 +84,36 @@ function Clientes() {
 
             <ListToolbar
                 searchPlaceholder="Buscar cliente..."
+                searchValue={searchTerm}
                 onSearch={handleSearch}
+                searchFields={searchFields}
+                searchField={searchField}
+                onSearchFieldChange={handleSearchFieldChange}
             />
 
-            {clients.length > 0 ? (
-                <>
-                    <DataTable
-                        columns={columns}
-                        data={clients}
-                    />
-
-                    <Pagination
-                        currentPage={currentPage}
-                        totalPages={1}
-                        onPageChange={handlePageChange}
-                    />
-                </>
-                
+            {pageClients.length > 0 ? (
+                <DataTable
+                    columns={columns}
+                    data={pageClients}
+                />
             ) : (
                 <EmptyState
-                    title="Nenhum cliente cadastrado"
-                    description="Cadastre seu primeiro cliente para começar."
+                    title={clients.length ? "Nenhum resultado encontrado" : "Nenhum cliente cadastrado"}
+                    description={clients.length
+                        ? "Tente ajustar ou limpar os filtros para encontrar clientes."
+                        : "Cadastre seu primeiro cliente para começar."}
                     icon={<i className="bi bi-people"></i>}
                     actionLabel="Novo cliente"
                     onClick={handleAdd}
                 />
             )}
+
+            <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+                showSinglePage
+            />
         </ListPage>
     )
 }

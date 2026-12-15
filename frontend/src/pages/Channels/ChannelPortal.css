@@ -1,0 +1,135 @@
+.channel-list-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.channel-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+}
+
+.channel-status i {
+    color: #16883b;
+    font-size: 1rem;
+}
+
+.channel-action-cell {
+    width: 42px;
+}
+
+.channel-action-button {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: .35rem;
+    background: transparent;
+    color: #315b91;
+    cursor: pointer;
+    font-size: 1.15rem;
+}
+
+.channel-action-button:hover,
+.channel-action-button:focus-visible {
+    background: #eaf1fa;
+    color: var(--primary-color);
+}
+
+.channel-profile-info {
+    display: flex;
+    align-items: flex-start;
+    gap: .85rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid #9bb3d5;
+    border-radius: .75rem;
+    background: var(--surface-color);
+    color: var(--text-secondary-color);
+}
+
+.channel-profile-info > i {
+    color: var(--accent-color);
+    font-size: 1.35rem;
+}
+
+.channel-profile-info strong {
+    color: var(--primary-color);
+}
+
+.channel-profile-info p {
+    margin: .25rem 0 0;
+}
+
+.channel-profile-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1.25rem;
+    margin-top: .5rem;
+    color: var(--text-color);
+    font-size: .85rem;
+}
+
+.channel-monitor,
+.channel-placeholder {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--surface-color);
+    box-shadow: 0 4px 12px rgba(31, 41, 55, .05);
+    color: var(--text-secondary-color);
+    text-align: center;
+}
+
+.channel-monitor-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--accent-color) 12%, white);
+    color: var(--accent-color);
+    font-size: 1.6rem;
+}
+
+.channel-monitor h2,
+.channel-placeholder strong {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 1.15rem;
+}
+
+.channel-monitor p {
+    max-width: 620px;
+    margin: 0;
+}
+
+.channel-monitor > span {
+    font-size: .8rem;
+}
+
+.channel-placeholder > i {
+    color: var(--secondary-color);
+    font-size: 2.5rem;
+}
+
+@media (max-width: 720px) {
+    .channel-list-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .channel-search {
+        width: 100%;
+    }
+}

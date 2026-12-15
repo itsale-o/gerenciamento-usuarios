@@ -5,6 +5,11 @@ import { useAuth } from "../../contexts/AuthContext";
 
 const pages = [
     { match: "/dashboard", section: "Painel", key: "dashboard", path: "/dashboard" },
+    { match: "/erp", section: "Sistemas", key: "system_home", path: "/erp" },
+    { match: "/erp/faturas", section: "Sistemas", key: "system_invoices", path: "/erp/faturas" },
+    { match: "/erp/planos", section: "Sistemas", key: "system_plans", path: "/erp/planos" },
+    { match: "/erp/suporte", section: "Sistemas", key: "system_support", path: "/erp/suporte" },
+    { match: "/erp/conta", section: "Sistemas", key: "system_account", path: "/erp/conta" },
     { match: "/produtos/novo", section: "Loja", key: "new_product", path: "/produtos/novo" },
     { match: "/produtos", section: "Loja", key: "store", path: "/produtos" },
     { match: "/suporte/chamados", section: "Suporte", key: "my_tickets", path: "/suporte/chamados" },
@@ -23,6 +28,10 @@ function PageHeader() {
 
     const page = pages.find((item) => pathname === item.match) || pages[0];
     const { profile } = useAuth();
+
+    if (pathname !== "/dashboard") {
+        return null;
+    }
 
     return (
         <header className="page-header">

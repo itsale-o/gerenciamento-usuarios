@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getSession, clearSession } from '../../services/sessionService';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { CHANNEL_PROFILES } from '../../constants/channelProfiles';
 
 const FIXED_TABS = [
     { path: '/dashboard', labelKey: 'nav_dashboard', icon: 'bx-grid-alt' },
@@ -11,6 +12,11 @@ const FIXED_TABS = [
 ];
 
 const DYNAMIC_TABS = [
+    { path: '/erp', labelKey: 'system_home.title', icon: 'bx-devices', namespace: 'header' },
+    { path: '/erp/faturas', labelKey: 'system_invoices.title', icon: 'bx-receipt', namespace: 'header' },
+    { path: '/erp/planos', labelKey: 'system_plans.title', icon: 'bx-layer', namespace: 'header' },
+    { path: '/erp/suporte', labelKey: 'system_support.title', icon: 'bx-headphone', namespace: 'header' },
+    { path: '/erp/conta', labelKey: 'system_account.title', icon: 'bx-user-circle', namespace: 'header' },
     { path: '/gestor', labelKey: 'nav_manager', icon: 'bx-briefcase-alt-2', namespace: 'navbar' },
     { path: '/gestor/pessoas', labelKey: 'people.title', icon: 'bx-group', namespace: 'header' },
     { path: '/gestor/sistemas', labelKey: 'systems.title', icon: 'bx-devices', namespace: 'header' },
@@ -31,6 +37,20 @@ function getTab(pathname) {
     const knownTab = ALL_TABS.find((tab) => tab.path === pathname);
 
     if (knownTab) return knownTab;
+
+    const channelMatch = pathname.match(/^\/(revenda|parceiro|integrador|contador|consultor)(?:\/[^/]+)?$/);
+
+    if (channelMatch) {
+        const channelType = channelMatch[1];
+        const profile = CHANNEL_PROFILES[channelType];
+
+        return {
+            path: `/${channelType}`,
+            label: profile.label,
+            icon: profile.icon,
+            matchDescendants: true,
+        };
+    }
 
     const slug = pathname.split('/').filter(Boolean).pop();
 
@@ -117,7 +137,7 @@ function Header() {
 
         setDynamicTabs(nextTabs);
 
-        if (location.pathname === path) {
+        if (location.pathname === path || location.pathname.startsWith(`${path}/`)) {
             const fallbackTab = dynamicTabs[tabIndex - 1] || dynamicTabs[tabIndex + 1] || FIXED_TABS[0];
             navigate(fallbackTab.path);
         }
@@ -152,12 +172,14 @@ function Header() {
                             const label = tab.labelKey
                                 ? (tab.namespace === 'header' ? tHeader(tab.labelKey) : t(tab.labelKey))
                                 : tab.label;
+                            const isActive = location.pathname === tab.path
+                                || (tab.matchDescendants && location.pathname.startsWith(`${tab.path}/`));
 
                             return (
                                 <div className="primary-nav-tab" key={tab.path}>
                                     <button
                                         type="button"
-                                        className={`primary-nav-link${location.pathname === tab.path ? ' active' : ''}`}
+                                        className={`primary-nav-link${isActive ? ' active' : ''}`}
                                         onClick={() => navigate(tab.path)}
                                     >
                                         <i className={`bx ${tab.icon}`} aria-hidden="true"></i>

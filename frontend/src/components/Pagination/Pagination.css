@@ -2,8 +2,7 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 0.35rem;
-
+    gap: .35rem;
     margin-top: 1rem;
 }
 
@@ -12,27 +11,24 @@
     align-items: center;
     justify-content: center;
 
-    min-width: 34px;
-    height: 34px;
-
-    padding: 0 0.5rem;
-
-    border: 1px solid #dee2e6;
-    border-radius: 5px;
-
-    background-color: #fff;
-    color: #495057;
-
+    min-width: 36px;
+    height: 36px;
+    padding: 0 .55rem;
+    border: 1px solid var(--border-color);
+    border-radius: .55rem;
+    background: var(--surface-color);
+    color: var(--text-color);
     cursor: pointer;
 }
 
 .pagination-button:hover:not(:disabled) {
-    background-color: #f8f9fa;
+    border-color: var(--accent-color);
+    color: var(--primary-color);
 }
 
 .pagination-button.active {
-    background-color: #198754;
-    border-color: #198754;
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
     color: #fff;
 }
 

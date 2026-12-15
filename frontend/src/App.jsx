@@ -9,6 +9,8 @@ import ClientesForm from './pages/Clientes/ClientesForm';
 import ProdutosForm from './pages/Produtos/ProdutosForm';
 import Suporte from './pages/Suporte/Suporte';
 import Gestor from './pages/Gestor/Gestor';
+import ERP from './pages/ERP/Erp';
+import ChannelPortal from './pages/Channels/ChannelPortal';
 import TestDevice from './pages/TestDevice';
 import ProtectedRoute from './components/ProtectedRoute';
 
@@ -26,11 +28,18 @@ function App() {
                         <Route path="/produtos" element={<Produtos />} />
                         <Route path="/produtos/novo" element={<ProdutosForm />} />
                         <Route path="/suporte" element={<Suporte />} />
+                        <Route path="/erp" element={<ERP />} />
+                        <Route path="/erp/faturas" element={<ERP />} />
+                        <Route path="/erp/planos" element={<ERP />} />
+                        <Route path="/erp/suporte" element={<ERP />} />
+                        <Route path="/erp/conta" element={<ERP />} />
                         <Route path="/gestor" element={<Gestor />} />
                         <Route path="/gestor/pessoas" element={<Gestor />} />
                         <Route path="/gestor/sistemas" element={<Gestor />} />
                         <Route path="/gestor/financeiro" element={<Gestor />} />
                         <Route path="/gestor/administrar" element={<Gestor />} />
+                        <Route path="/:channelType" element={<ChannelPortal />} />
+                        <Route path="/:channelType/:section" element={<ChannelPortal />} />
                         <Route path="/configuracoes" element={<Configuracao />} />
                     </Route>
                 </Route>
