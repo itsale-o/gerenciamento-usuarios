@@ -1,4 +1,10 @@
 {
     "input_placeholder": "Do que você precisa...",
-    "logout": "Sair"
+    "logout": "Sair",
+    "primary_navigation": "Navegação principal",
+    "nav_dashboard": "Painel",
+    "nav_store": "Loja",
+    "nav_support": "Suporte",
+    "nav_manager": "Gestor",
+    "close_tab": "Fechar aba"
 }

@@ -1,4 +1,10 @@
 {
     "input_placeholder": "What do you need...",
-    "logout": "Logout"
+    "logout": "Logout",
+    "primary_navigation": "Main navigation",
+    "nav_dashboard": "Dashboard",
+    "nav_store": "Store",
+    "nav_support": "Support",
+    "nav_manager": "Manager",
+    "close_tab": "Close tab"
 }

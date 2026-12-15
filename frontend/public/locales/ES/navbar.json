@@ -1,4 +1,10 @@
 {
     "input_placeholder": "¿Qué necesitas...",
-    "logout": "Salir"
+    "logout": "Salir",
+    "primary_navigation": "Navegación principal",
+    "nav_dashboard": "Panel",
+    "nav_store": "Tienda",
+    "nav_support": "Soporte",
+    "nav_manager": "Gestor",
+    "close_tab": "Cerrar pestaña"
 }

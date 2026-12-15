@@ -41,13 +41,7 @@ const products = [
 function Produtos() {
     return (
         <section className="store-page" aria-labelledby="store-title">
-            <header className="store-header">
-                <h1 id="store-title">
-                    Loja
-                </h1>
-                <p>Escolha as soluções que sua empresa precisa.</p>
-            </header>
-
+          
             <div className="store-grid">
                 {products.map((product) => (
                     <article className="store-card" key={product.id}>

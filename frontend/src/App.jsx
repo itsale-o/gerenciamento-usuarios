@@ -8,6 +8,7 @@ import Configuracao from './pages/Configuracao/Configuracao';
 import ClientesForm from './pages/Clientes/ClientesForm';
 import ProdutosForm from './pages/Produtos/ProdutosForm';
 import Suporte from './pages/Suporte/Suporte';
+import Gestor from './pages/Gestor/Gestor';
 import TestDevice from './pages/TestDevice';
 import ProtectedRoute from './components/ProtectedRoute';
 
@@ -25,6 +26,11 @@ function App() {
                         <Route path="/produtos" element={<Produtos />} />
                         <Route path="/produtos/novo" element={<ProdutosForm />} />
                         <Route path="/suporte" element={<Suporte />} />
+                        <Route path="/gestor" element={<Gestor />} />
+                        <Route path="/gestor/pessoas" element={<Gestor />} />
+                        <Route path="/gestor/sistemas" element={<Gestor />} />
+                        <Route path="/gestor/financeiro" element={<Gestor />} />
+                        <Route path="/gestor/administrar" element={<Gestor />} />
                         <Route path="/configuracoes" element={<Configuracao />} />
                     </Route>
                 </Route>

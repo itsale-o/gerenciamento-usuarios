@@ -1,4 +1,4 @@
-import { NavLink, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import "./PageHeader.css";
 import { useAuth } from "../../contexts/AuthContext";
@@ -24,31 +24,8 @@ function PageHeader() {
     const page = pages.find((item) => pathname === item.match) || pages[0];
     const { profile } = useAuth();
 
-    const roots = {
-        Painel: "/dashboard",
-        Loja: "/produtos",
-        Suporte: "/suporte",
-        Gestor: "/gestor",
-    };
-
-    const isNested = page.path !== roots[page.section];
-
     return (
         <header className="page-header">
-            {isNested && (
-                <nav className="breadcrumb" aria-label="Breadcrumb">
-                    <NavLink to={roots[page.section]}>
-                        {page.section}
-                    </NavLink>
-
-                    <i className="bx bx-chevron-right" aria-hidden="true"></i>
-
-                    <span aria-current="page">
-                        {t(`${page.key}.title`)}
-                    </span>
-                </nav>
-            )}
-
             <h1>
                 {t(`${page.key}.title`)}
                 {profile?.nickname && `, ${profile.nickname}`}

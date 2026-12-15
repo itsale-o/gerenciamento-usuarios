@@ -1,7 +1,7 @@
 import { useLocation } from "react-router-dom";
 import "./Gestor.css";
 
-const sectionTitles = {
+const sections = {
     "/gestor": {
         title: "Monitor",
         description: "Acompanhe os principais indicadores da operação.",
@@ -26,14 +26,14 @@ const sectionTitles = {
 
 function Gestor() {
     const { pathname } = useLocation();
-    const content = sectionTitles[pathname] || sectionTitles["/gestor"];
+    const content = sections[pathname] || sections["/gestor"];
 
     return (
         <section className="manager-page">
             <div className="manager-placeholder">
-                <i className="bx bx-bar-chart-alt-2" aria-hidden="true"></i>
+                <i className="bx bx-time-five" aria-hidden="true"></i>
                 <strong>{content.title}</strong>
-                <span>Esta área será preenchida com os recursos de gestão.</span>
+                <span>Esta área está pronta para receber os dados e recursos da API.</span>
             </div>
         </section>
     );

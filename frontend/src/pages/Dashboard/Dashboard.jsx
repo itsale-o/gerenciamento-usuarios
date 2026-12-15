@@ -5,6 +5,16 @@ import { useState, useEffect } from 'react';
 import { getCards } from '../../services/cardService';
 import { getLabel } from '../../services/labelService';
 
+function getCardUrl(card) {
+    const description = card.description?.trim().toLocaleLowerCase();
+
+    if (description === 'gestor' || description === 'manager') {
+        return '/gestor';
+    }
+
+    return card.url || '/';
+}
+
 function Dashboard() {
     const { t } = useTranslation("dashboard");
     const [cards, setCards] = useState([]);
@@ -59,7 +69,7 @@ function Dashboard() {
                         }
                         button1={{
                             label: t("list"),
-                            url: card.url || "/"
+                            url: getCardUrl(card)
                         }}
                     />
                 ))}
