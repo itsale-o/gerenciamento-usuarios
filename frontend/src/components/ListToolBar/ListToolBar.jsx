@@ -19,7 +19,8 @@ function ListToolbar({
                             aria-label="Campo para pesquisar"
                             onChange={(event) => onSearchFieldChange?.(event.target.value)}
                         >
-                            <option value="">Selecione</option>
+                            <option value="" disabled>Selecione</option>
+                            <option value="all">Todos os campos</option>
                             {searchFields.map((field) => (
                                 <option key={field.key} value={field.key}>
                                     {field.label}

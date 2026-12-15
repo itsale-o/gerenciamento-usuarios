@@ -10,7 +10,7 @@ export function filterRecords(records, searchTerm = '', filters = {}, searchFiel
     const query = normalizeValue(searchTerm);
 
     return records.filter((record) => {
-        const searchableValues = searchField
+        const searchableValues = searchField && searchField !== 'all'
             ? [record[searchField]]
             : Object.entries(record)
                 .filter(([key]) => key !== 'id')
